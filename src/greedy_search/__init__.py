@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from greedy-search!")
+    print("Paquete del proyecto de cobertura de radio.")
