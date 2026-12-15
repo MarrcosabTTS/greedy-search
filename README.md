@@ -13,7 +13,7 @@ La región objetivo es el este de Estados Unidos. Quince estaciones con prefijo
 sus zonas de cobertura. El escenario propone promocionar el álbum ficticio
 *Horizonte de cristal*, de la artista ficticia Mara Solís.
 
-En estos datos, la búsqueda voraz elige 3 estaciones, mientras que la solución
+En estos datos, la búsqueda voraz elige 4 estaciones, mientras que la solución
 óptima requiere 2: `WBeacon` y `WCedar`. Es un ejemplo de cómo una decisión
 localmente mejor puede impedir obtener la solución global mínima.
 
