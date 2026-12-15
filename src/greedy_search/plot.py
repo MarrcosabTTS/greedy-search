@@ -46,3 +46,37 @@ def plot_greedy_search_global(
         plt.show()
 
     return figure
+
+
+def plot_greedy_search_local(
+    num_uncovered_states: list[int],
+    show: bool = True,
+) -> Figure:
+    """Grafica los estados sin cubrir en cada intento aleatorio."""
+    figure, axis = plt.subplots(figsize=(10, 6))
+    positions = list(range(1, len(num_uncovered_states) + 1))
+    colors = [
+        "seagreen" if uncovered == 0 else "mediumpurple"
+        for uncovered in num_uncovered_states
+    ]
+
+    axis.bar(positions, num_uncovered_states, color=colors)
+    if num_uncovered_states:
+        average = sum(num_uncovered_states) / len(num_uncovered_states)
+        axis.axhline(
+            average,
+            color="darkorange",
+            linestyle="--",
+            label=f"Media: {average:.2f}",
+        )
+        axis.legend()
+
+    axis.set_title("Cobertura obtenida en intentos aleatorios")
+    axis.set_xlabel("Intento")
+    axis.set_ylabel("Estados sin cubrir")
+    figure.tight_layout()
+
+    if show:
+        plt.show()
+
+    return figure
