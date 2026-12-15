@@ -30,6 +30,40 @@ def find_optimal_station_count(
     return None
 
 
+def main() -> None:
+    """Ejecuta ambos experimentos e imprime sus resultados."""
+    (
+        stations_needed,
+        num_states_covered,
+        gradients,
+        covered_states,
+    ) = greedy_search_global(stations, needed_states)
+
+    print("Búsqueda voraz global")
+    print(f"Estaciones elegidas: {stations_needed}")
+    print(f"Gradientes: {gradients}")
+    print(f"Estados cubiertos: {len(covered_states)} de {len(needed_states)}")
+
+    optimal_count = find_optimal_station_count(stations, needed_states)
+    print(
+        f"Comparación: greedy = {len(stations_needed)} estaciones; "
+        f"óptimo = {optimal_count}."
+    )
+    plot_greedy_search_global(
+        stations_needed,
+        num_states_covered,
+        gradients,
+        covered_states,
+    )
+
+    num_uncovered_states = greedy_search_local(stations, needed_states)
+    full_coverage = count_full_coverage_attempts(num_uncovered_states)
+    print(
+        f"Búsqueda local: {full_coverage} de {len(num_uncovered_states)} "
+        "intentos alcanzaron cobertura total."
+    )
+    plot_greedy_search_local(num_uncovered_states)
+
 
 if __name__ == "__main__":
-    pass
+    main()
