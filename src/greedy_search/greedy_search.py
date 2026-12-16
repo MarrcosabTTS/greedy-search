@@ -66,7 +66,7 @@ def greedy_search_local(
     stations: dict[str, set[str]],
     needed_states: set[str],
     num_searches: int = 40,
-    max_num_stations: int = 10,
+    max_num_stations: int = 4,
     seed: int | None = None,
 ) -> list[int]:
     """Mide estados sin cubrir en selecciones aleatorias de estaciones."""
